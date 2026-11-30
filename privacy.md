@@ -18,11 +18,11 @@ Privacy and support contact: ferjo@hlan.it
 
 ### What Ferjo does
 
-Ferjo displays ferry timetables and service messages. It has no user accounts, advertising or analytics SDKs. There is no developer-operated server receiving your favourites or location in the current application. Some information leaves your device when the app or its widgets contact external services.
+Ferjo displays ferry timetables and service messages. It has no user accounts, advertising or analytics SDKs. Journey planning sends selected coordinates to the Ferjo service. When notifications are enabled, favourite route identifiers are sent to the service. Some information leaves your device when the app or its widgets contact external services.
 
 ### Information on your device
 
-Ferjo stores favourites, preferences and the identifier of the automatically selected favourite locally. The app and widgets share relevant settings and timetable caches through an Apple App Group. Cached schedules include terminal identifiers, service dates, departure information and fetch times. Search text is matched against the local route catalogue. Ferjo does not persist your GPS coordinates or a location history.
+Ferjo stores favourites, preferences and the identifier of the automatically selected favourite locally. The app and widgets share relevant settings and timetable caches through an Apple App Group. Cached schedules include terminal identifiers, service dates, departure information and fetch times. Route search is matched against the local catalogue. Saved journeys can contain selected endpoint coordinates; Ferjo does not keep a location history.
 
 Preferences and favourites remain until changed or removed. Timetable records are usable for up to seven days after retrieval, with a limit of 120 records and a service-date window from yesterday through 14 days ahead. Pruning occurs when cache data is written; expired files may remain longer when the app is unused. Temporary location, driving estimates and service-message caches are held in memory. System backups may retain application data according to your Apple settings.
 
@@ -34,9 +34,17 @@ For driving estimates, Apple Maps receives your starting location and the termin
 
 ### Entur
 
-The app and widgets send HTTPS requests directly to Entur for timetables and service messages. These requests contain stop identifiers, dates and query parameters, and identify the application as `ferjo-ios`. Ferjo does not include GPS coordinates, an account identifier or the complete favourites list. Entur also receives network metadata, including your IP address.
+The app and widgets send HTTPS requests directly to Entur for timetables. Journey planning can fall back to Entur and send selected endpoint coordinates. These requests contain stop identifiers, dates and query parameters, and identify the application as `ferjo-ios`. Entur also receives network metadata, including your IP address.
 
 Entur’s API terms state that it logs IP addresses, request paths and the application-identification header for operations and security. Entur AS controls these logs and normally keeps them for 14 months, with longer retention for security or incident investigations. See [Entur’s API terms](https://developer.entur.no/terms-of-service) and [privacy information](https://om.entur.no/personvern/), including how to contact its data protection officer.
+
+### Ferjo service, journey sharing and search
+
+The Ferjo service provides disruptions, journey planning and sharing, and optional disruption notifications. Planning requests contain selected endpoint coordinates and the requested time. The service uses providers including Entur and Statens vegvesen for data and routing. Address and place-name searches send the search text directly to Kartverket. These services also receive network metadata such as IP addresses.
+
+App Attest information protects requests. If you enable alerts, Ferjo sends an Apple push token and favourite route identifiers to the service. The backend currently does not log IP addresses; it logs some push messages and identifiers. Information stored by the Ferjo backend is retained for no more than 90 days. Other providers have their own practices and retention periods.
+
+When you share a journey, Ferjo sends a dated itinerary, route geometry and exact endpoint coordinates to the service. Saved-place aliases are replaced with coordinates. Anyone with the link can open and save the journey, including people to whom it is forwarded; a recipient’s saved copy remains on their device after the link expires.
 
 ### Apple services and external links
 
@@ -74,11 +82,11 @@ Kontakt for personvern og brukarstøtte: ferjo@hlan.it
 
 ### Kva Ferjo gjer
 
-Ferjo viser ferjeruter og driftsmeldingar. Appen har ingen brukarkontoar, reklame eller analyse-SDK-ar. Den noverande appen sender ikkje favorittane eller posisjonen din til ein tenar driven av utviklaren. Nokre opplysningar forlèt eininga når appen eller widgetane kontaktar eksterne tenester.
+Ferjo viser ferjeruter og driftsmeldingar. Appen har ingen brukarkontoar, reklame eller analyse-SDK-ar. Reiseplanlegging sender valde koordinatar til Ferjo-tenesta. Når varsel er slått på, vert identifikatorane for favorittsambanda sende til tenesta. Nokre opplysningar forlèt eininga når appen eller widgetane kontaktar eksterne tenester.
 
 ### Opplysningar på eininga di
 
-Ferjo lagrar favorittar, innstillingar og identifikatoren til den automatisk valde favoritten lokalt. Appen og widgetane deler relevante innstillingar og mellomlagra rutetider gjennom ei Apple-appgruppe. Mellomlagra rutetider inneheld kaiidentifikatorar, datoar, avgangsinformasjon og tidspunkt for henting. Søketekst vert samanlikna med den lokale rutekatalogen. Ferjo lagrar ikkje GPS-koordinatane dine eller ein posisjonshistorikk på disk.
+Ferjo lagrar favorittar, innstillingar og identifikatoren til den automatisk valde favoritten lokalt. Appen og widgetane deler relevante innstillingar og mellomlagra rutetider gjennom ei Apple-appgruppe. Mellomlagra rutetider inneheld kaiidentifikatorar, datoar, avgangsinformasjon og tidspunkt for henting. Søk etter samband vert samanlikna med den lokale rutekatalogen. Lagra reiser kan innehalde koordinatane for valde start- og målpunkt; Ferjo lagrar ikkje ein posisjonshistorikk.
 
 Innstillingar og favorittar vert verande til dei vert endra eller fjerna. Mellomlagra rutetider kan brukast i opptil sju dagar etter henting, med ei grense på 120 oppføringar og datoar frå i går til 14 dagar fram i tid. Opprydding skjer når nye data vert lagra; utgåtte filer kan liggje lenger når appen ikkje vert brukt. Mellombels posisjon, køyretidsestimat og driftsmeldingar vert haldne i minnet. Systemet sine tryggingskopiar kan innehalde appdata i samsvar med Apple-innstillingane dine.
 
@@ -90,9 +98,17 @@ For køyretidsestimat får Apple Kart startposisjonen din og ferjekaien som reis
 
 ### Entur
 
-Appen og widgetane sender HTTPS-førespurnader direkte til Entur for rutetider og driftsmeldingar. Førespurnadene inneheld stoppidentifikatorar, datoar og søkjeparameter, og identifiserer appen som `ferjo-ios`. Ferjo legg ikkje ved GPS-koordinatar, ein kontoidentifikator eller heile favorittlista. Entur får òg nettverksmetadata, mellom anna IP-adressa di.
+Appen og widgetane sender HTTPS-førespurnader direkte til Entur for rutetider. Reiseplanlegging kan bruke Entur som reserveløysing og sende koordinatane for valde start- og målpunkt. Førespurnadene inneheld stoppidentifikatorar, datoar og søkjeparameter, og identifiserer appen som `ferjo-ios`. Entur får òg nettverksmetadata, mellom anna IP-adressa di.
 
 API-vilkåra til Entur seier at IP-adresser, førespurnadsstiar og appidentifikatoren vert logga for drift og tryggleik. Entur AS er ansvarleg for desse loggane og lagrar dei normalt i 14 månader, med lengre lagring ved tryggleiks- eller hendingsundersøkingar. Sjå [API-vilkåra til Entur](https://developer.entur.no/terms-of-service) og [personverninformasjonen](https://om.entur.no/personvern/), som òg forklarer korleis du kontaktar personvernombodet.
+
+### Ferjo-tenesta, reisedeling og søk
+
+Ferjo-tenesta leverer driftsmeldingar, reiseplanlegging og deling, og valfrie varsel om driftsavvik. Førespurnader om reiseplanlegging inneheld koordinatane for valde start- og målpunkt og ønskt tidspunkt. Tenesta brukar data og ruteplanlegging frå mellom andre Entur og Statens vegvesen. Adresse- og stadnamnsøk sender søkjeteksten direkte til Kartverket. Tenestene får òg nettverksmetadata som IP-adresser.
+
+App Attest-informasjon vert brukt til å verne førespurnadene. Dersom du slår på varsel, sender Ferjo ein Apple-varslingstoken og identifikatorane for favorittsambanda dine til tenesta. Ferjo-tenesta loggar for tida ikkje IP-adresser; ho loggar nokre varselmeldingar og identifikatorar. Opplysningar lagra i Ferjo-tenesta vert ikkje lagra lenger enn 90 dagar. Andre leverandørar har eigne reglar og lagringstider.
+
+Når du deler ei reise, sender Ferjo ein datert reiseplan, rutegeometri og dei nøyaktige koordinatane for start og mål til tenesta. Namn på lagra stader vert erstatta med koordinatar. Alle med lenkja kan opne og lagre reisa, også dei som får lenkja vidaresend; ein kopi mottakaren har lagra, vert verande på eininga etter at lenkja er gått ut.
 
 ### Apple-tenester og eksterne lenkjer
 
